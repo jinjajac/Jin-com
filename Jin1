@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JINJAJAC | Contemporary South African Art</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1c2a',
+                        secondary: '#e2b979',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .artwork-hover {
+            transition: all 0.3s ease;
+        }
+
+        .artwork-hover:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        #vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 font-sans antialiased text-white">
+    <!-- Navigation -->
+    <nav class="bg-primary text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-bold tracking-tight">JINJAJAC</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="hover:text-secondary transition">Home</a>
+                    <a href="#gallery" class="hover:text-secondary transition">Gallery</a>
+                    <a href="#about" class="hover:text-secondary transition">Artist</a>
+                    <a href="#contact" class="hover:text-secondary transition">Contact</a>
+                    <a href="#" class="hover:text-secondary transition">Shop</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="hover:text-secondary transition">
+                        <i data-feather="shopping-cart"></i>
+                    </a>
+                    <button class="md:hidden focus:outline-none" id="menu-toggle">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="hidden fixed inset-0 bg-primary z-40 flex flex-col items-center justify-center" id="mobile-menu">
+        <button class="absolute top-4 right-4 text-white" id="close-menu">
+            <i data-feather="x"></i>
+        </button>
+        <div class="flex flex-col space-y-8 text-center">
+            <a href="#" class="text-2xl text-white hover:text-secondary transition">Home</a>
+            <a href="#gallery" class="text-2xl text-white hover:text-secondary transition">Gallery</a>
+            <a href="#about" class="text-2xl text-white hover:text-secondary transition">Artist</a>
+            <a href="#contact" class="text-2xl text-white hover:text-secondary transition">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="vanta-bg"></div>
+        <div class="container mx-auto px-6 z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">Contemporary Art That Moves You</h1>
+            <p class="text-xl md:text-2xl text-white mb-10 max-w-2xl mx-auto">Experience the vibrant world of JINJAJAC's
+                unique South African perspective</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#gallery"
+                    class="bg-secondary hover:bg-yellow-600 text-primary font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    Explore Collection
+                </a>
+                <a href="#about"
+                    class="bg-transparent border-2 border-white hover:bg-white hover:text-primary text-white font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    Meet The Artist
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Collection -->
+    <section class="py-20 bg-gray-800" id="gallery">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary mb-4">Featured Collection</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Discover the latest works from JINJAJAC's
+                studio, each piece telling a unique South African story.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Artwork 1 -->
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-md artwork-hover">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3405.jpeg" alt="Contemporary Artwork" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-20 transition duration-300 flex items-center justify-center">
+                            <button class="bg-secondary text-primary font-bold py-2 px-6 rounded-full opacity-0 hover:opacity-100 transform translate-y-4 hover:translate-y-0 transition duration-300">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-primary mb-2">Urban Rhythms</h3>
+                        <p class="text-gray-600 mb-4">Mixed media on canvas, 2023</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">R12,500</span>
+                            <button class="bg-primary hover:bg-gray-800 text-white py-2 px-4 rounded-full transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artwork 2 -->
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-md artwork-hover">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3447.jpeg" alt="Contemporary Artwork" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-20 transition duration-300 flex items-center justify-center">
+                            <button class="bg-secondary text-primary font-bold py-2 px-6 rounded-full opacity-0 hover:opacity-100 transform translate-y-4 hover:translate-y-0 transition duration-300">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-primary mb-2">African Dawn</h3>
+                        <p class="text-gray-600 mb-4">Acrylic on canvas, 2023</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">R9,800</span>
+                            <button class="bg-primary hover:bg-gray-800 text-white py-2 px-4 rounded-full transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artwork 3 -->
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-md artwork-hover">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3508.jpeg" alt="Contemporary Artwork" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-20 transition duration-300 flex items-center justify-center">
+                            <button class="bg-secondary text-primary font-bold py-2 px-6 rounded-full opacity-0 hover:opacity-100 transform translate-y-4 hover:translate-y-0 transition duration-300">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-primary mb-2">Cape Town Memories</h3>
+                        <p class="text-gray-600 mb-4">Oil and collage, 2023</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">R15,200</span>
+                            <button class="bg-primary hover:bg-gray-800 text-white py-2 px-4 rounded-full transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#"
+                    class="inline-block bg-primary hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    View Full Collection
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Artist Bio -->
+    <section class="py-20 bg-gray-800" id="about">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3405.jpeg" alt="JINJAJAC" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Meet JINJAJAC</h2>
+                    <p class="text-gray-700 mb-6">
+                        Born and raised in Johannesburg, JINJAJAC's work explores the intersection of traditional
+                        African aesthetics with contemporary urban expression. His bold use of color and texture creates
+                        vibrant narratives that speak to the South African experience.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        With exhibitions in Cape Town, London, and New York, JINJAJAC has established himself as one of
+                        South Africa's most exciting contemporary artists. His works are held in private collections
+                        worldwide.
+                    </p>
+                    <p class="text-gray-700 mb-8">
+                        "My art is a dialogue between the past and present, between tradition and innovation. Each piece
+                        tells a story that is uniquely African yet universally resonant."
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-primary hover:text-secondary">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-primary hover:text-secondary">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="text-primary hover:text-secondary">
+                            <i data-feather="facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary mb-12">Collector Experiences</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-700 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3447.jpeg" alt="Collector" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Sarah M.</h4>
+                            <p class="text-gray-500 text-sm">Cape Town</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">
+                        "JINJAJAC's 'Urban Rhythms' transforms my living space. The energy and depth of the piece
+                        captivate everyone who sees it. The purchase process was seamless."
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3508.jpeg" alt="Collector" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">David L.</h4>
+                            <p class="text-gray-500 text-sm">London</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">
+                        "As an international collector, I was impressed by the careful packaging and prompt delivery.
+                        The artwork exceeded my expectations in person."
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://huggingface.co/spaces/JINJAJAC/jinjacanvas-art-that-speaks-volumes/resolve/main/images/IMG_3405.jpeg" alt="Collector" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Amina K.</h4>
+                            <p class="text-gray-500 text-sm">Johannesburg</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">
+                        "Investing in JINJAJAC's work has been rewarding both aesthetically and financially. His pieces
+                        appreciate beautifully while bringing daily joy."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Shop CTA -->
+    <section class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Shop Original Artworks</h2>
+            <p class="mb-8 max-w-2xl mx-auto">
+                Browse our exclusive collection of original paintings, prints, and limited editions.
+            </p>
+            <a href="#"
+                class="inline-block bg-secondary hover:bg-yellow-600 text-primary font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                Visit Shop
+            </a>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Join Our Art Community</h2>
+            <p class="mb-8 max-w-2xl mx-auto">
+                Subscribe to receive updates on new collections, exclusive offers, and exhibition announcements.
+            </p>
+            <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-full focus:outline-none text-gray-900">
+                <button type="submit" class="bg-secondary hover:bg-yellow-600 text-primary font-bold py-3 px-6 rounded-full transition">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12" id="contact">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">JINJAJAC</h3>
+                    <p class="text-gray-400">
+                        Contemporary South African art that bridges cultures and generations.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">Home</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-secondary transition">Gallery</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-secondary transition">Artist</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">Exhibitions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Information</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">Shipping & Returns</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">Payment Options</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">Care Instructions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i data-feather="mail" class="mr-2"></i> studio@jinjajac.com
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i data-feather="phone" class="mr-2"></i> +27 12 345 6789
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i data-feather="map-pin" class="mr-2"></i> Johannesburg, South Africa
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify
+</body>
+</html>
